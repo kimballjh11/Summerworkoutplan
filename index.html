@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Training Plan</title>
+  <style>
+    :root {
+      --color-text-primary: #1a1a1a;
+      --color-text-secondary: #0d0e0e;
+      --color-text-tertiary: #050606;
+      --color-background-primary: #ffffff;
+      --color-background-secondary: #f3f4f6;
+      --color-background-success: #dcfce7;
+      --color-text-success: #15803d;
+      --color-border-success: #86efac;
+      --color-background-warning: #fef9c3;
+      --color-text-warning: #a16207;
+      --color-border-warning: #fde047;
+      --color-background-info: #dbeafe;
+      --color-text-info: #1d4ed8;
+      --color-border-info: #93c5fd;
+      --color-background-danger: #fee2e2;
+      --color-text-danger: #b91c1c;
+      --color-border-danger: #fca5a5;
+      --color-border-tertiary: #e5e7eb;
+      --color-border-secondary: #d1d5db;
+      --border-radius-md: 8px;
+      --border-radius-lg: 12px;
+      --font-sans: system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: #7a7777;
+      color: var(--color-text-primary);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--color-text-secondary);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .ptabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 1.25rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+
+    .ptabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pt {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pt {
+      padding: 7px 16px;
+      border-radius: var(--border-radius-md);
+      border: 1px solid var(--color-border-secondary);
+      background: var(--color-background-primary);
+      color: var(--color-text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all .15s;
+      font-family: var(--font-sans);
+    }
+
+    .pt:hover {
+      border-color: #9ca3af;
+    }
+
+    .pt.on {
+      background: var(--color-background-success);
+      color: var(--color-text-success);
+      border-color: var(--color-border-success);
+    }
+
+    .ph-title {
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: 4px;
+    }
+
+    .ph-sub {
+      font-size: 14px;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+      margin-bottom: .75rem;
+    }
+
+    .ph-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: var(--border-radius-md);
+    }
+
+    .pm {
+      background: var(--color-background-warning);
+      color: var(--color-text-warning);
+    }
+
+    .pr {
+      background: var(--color-background-info);
+      color: var(--color-text-info);
+    }
+
+    .pg {
+      background: var(--color-background-success);
+      color: var(--color-text-success);
+    }
+
+    .callout {
+      border: 1px solid var(--color-border-tertiary);
+      border-radius: var(--border-radius-md);
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      background: var(--color-background-primary);
+    }
+
+    .callout strong {
+      color: var(--color-text-primary);
+      font-weight: 500;
+    }
+
+    .dgrid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .dgrid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .dc {
+      background: var(--color-background-primary);
+      border: 1px solid var(--color-border-tertiary);
+      border-radius: var(--border-radius-lg);
+      padding: 10px 6px;
+      cursor: pointer;
+      transition: border-color .15s;
+      text-align: center;
+    }
+
+    .dc:hover {
+      border-color: var(--color-border-secondary);
+    }
+
+    .dc.on {
+      border: 2px solid var(--color-border-success);
+    }
+
+    .dc-day {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--color-text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 4px;
+    }
+
+    .dc-name {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      margin-bottom: 5px;
+      line-height: 1.3;
+    }
+
+    .b {
+      display: inline-block;
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: var(--border-radius-md);
+      font-weight: 500;
+      margin-top: 1px;
+    }
+
+    .bpu {
+      background: var(--color-background-warning);
+      color: var(--color-text-warning);
+    }
+
+    .bpl {
+      background: var(--color-background-success);
+      color: var(--color-text-success);
+    }
+
+    .blg {
+      background: var(--color-background-danger);
+      color: var(--color-text-danger);
+    }
+
+    .brn {
+      background: var(--color-background-info);
+      color: var(--color-text-info);
+    }
+
+    .brs {
+      background: var(--color-background-secondary);
+      color: var(--color-text-secondary);
+    }
+
+    .bfit {
+      background: var(--color-background-success);
+      color: var(--color-text-success);
+    }
+
+    .detail {
+      background: var(--color-background-primary);
+      border: 1px solid var(--color-border-tertiary);
+      border-radius: var(--border-radius-lg);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .det-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      margin-bottom: .6rem;
+    }
+
+    .loc-tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: var(--border-radius-md);
+      margin-bottom: .75rem;
+      font-weight: 500;
+    }
+
+    .lh {
+      background: var(--color-background-warning);
+      color: var(--color-text-warning);
+    }
+
+    .lf {
+      background: var(--color-background-success);
+      color: var(--color-text-success);
+    }
+
+    .lt {
+      background: var(--color-background-info);
+      color: var(--color-text-info);
+    }
+
+    .lr {
+      background: var(--color-background-secondary);
+      color: var(--color-text-secondary);
+    }
+
+    .cardio-box {
+      background: var(--color-background-info);
+      border-radius: var(--border-radius-md);
+      padding: 10px 14px;
+      margin-bottom: .75rem;
+      font-size: 13px;
+      color: var(--color-text-primary);
+      line-height: 1.5;
+    }
+
+    .cardio-box span {
+      color: var(--color-text-secondary);
+    }
+
+    .sec-lbl {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--color-text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      margin: 1rem 0 5px;
+    }
+
+    .ex-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--color-border-tertiary);
+      font-size: 13px;
+    }
+
+    .ex-row:last-child {
+      border-bottom: none;
+    }
+
+    .ex-n {
+      color: var(--color-text-primary);
+    }
+
+    .ex-s {
+      color: var(--color-text-secondary);
+      font-size: 12px;
+      margin-left: 8px;
+      white-space: nowrap;
+    }
+
+    .note-box {
+      background: var(--color-background-secondary);
+      border-radius: var(--border-radius-md);
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+      margin-top: .75rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <h1>Training Plan</h1>
+    <p class="subtitle">12-week program — Phase 1 builds the foundation at home, Phase 2 introduces Fit 24 and running,
+      Phase 3 is full elite operation. Click any day to see the full session.</p>
+
+    <div class="ptabs">
+      <button class="pt on" onclick="setP(0)">Phase 1 — Foundation (Wks 1–3)</button>
+      <button class="pt" onclick="setP(1)">Phase 2 — Expand (Wks 4–8)</button>
+      <button class="pt" onclick="setP(2)">Phase 3 — Elite (Wks 9–12)</button>
+    </div>
+
+    <div id="p0">
+      <div class="ph-title">Phase 1 — Foundation</div>
+      <div class="ph-sub">Home gym only. No running — lungs are recovering and heavy cardio fights muscle gain at this
+        stage. Every session ends with 20 minutes of low-impact cardio to rebuild aerobic base without taxing recovery.
+      </div>
+      <div class="ph-pills">
+        <span class="pill pm">Muscle gain priority</span>
+        <span class="pill pr">20 min cardio daily</span>
+      </div>
+      <div class="callout"><strong>The rule:</strong> Lift first, cardio after. Never the other way around in this
+        phase. Cardio options: stationary bike, rowing machine, brisk walk, stair stepper — anything that doesn't spike
+        your legs or lungs too hard.</div>
+      <div class="dgrid">
+        <div class="dc" onclick="sd('p0','mon',event)">
+          <div class="dc-day">Mon</div>
+          <div class="dc-name">Push A</div><span class="b bpu">Push</span>
+        </div>
+        <div class="dc" onclick="sd('p0','tue',event)">
+          <div class="dc-day">Tue</div>
+          <div class="dc-name">Pull A</div><span class="b bpl">Pull</span>
+        </div>
+        <div class="dc" onclick="sd('p0','wed',event)">
+          <div class="dc-day">Wed</div>
+          <div class="dc-name">Legs A</div><span class="b blg">Legs</span>
+        </div>
+        <div class="dc" onclick="sd('p0','thu',event)">
+          <div class="dc-day">Thu</div>
+          <div class="dc-name">Push B</div><span class="b bpu">Push</span>
+        </div>
+        <div class="dc" onclick="sd('p0','fri',event)">
+          <div class="dc-day">Fri</div>
+          <div class="dc-name">Pull B</div><span class="b bpl">Pull</span>
+        </div>
+        <div class="dc" onclick="sd('p0','sat',event)">
+          <div class="dc-day">Sat</div>
+          <div class="dc-name">Legs B</div><span class="b blg">Legs</span>
+        </div>
+        <div class="dc" onclick="sd('p0','sun',event)">
+          <div class="dc-day">Sun</div>
+          <div class="dc-name">Rest</div><span class="b brs">Rest</span>
+        </div>
+      </div>
+      <div id="det-p0" class="detail hidden"></div>
+    </div>
+
+    <div id="p1" class="hidden">
+      <div class="ph-title">Phase 2 — Expand</div>
+      <div class="ph-sub">Fit 24 Monday–Wednesday for barbell compounds. Home gym Thursday–Saturday with short runs
+        returning. The barbell bench press, squat, and deadlift enter here — these three lifts drive the majority of
+        visible muscle gain.</div>
+      <div class="ph-pills">
+        <span class="pill pm">Progressive overload</span>
+        <span class="pill pg">Fit 24 Mon–Wed</span>
+        <span class="pill pr">Running returns Thu–Sat</span>
+      </div>
+      <div class="callout"><strong>Overload rule:</strong> Add 5 lbs to every barbell lift every single week. Write your
+        numbers down. If you miss reps, repeat that weight next week before adding. This is non-negotiable for gaining
+        size.</div>
+      <div class="dgrid">
+        <div class="dc" onclick="sd('p1','mon',event)">
+          <div class="dc-day">Mon</div>
+          <div class="dc-name">Push A</div><span class="b bfit">Fit 24</span>
+        </div>
+        <div class="dc" onclick="sd('p1','tue',event)">
+          <div class="dc-day">Tue</div>
+          <div class="dc-name">Pull A</div><span class="b bfit">Fit 24</span>
+        </div>
+        <div class="dc" onclick="sd('p1','wed',event)">
+          <div class="dc-day">Wed</div>
+          <div class="dc-name">Legs A</div><span class="b bfit">Fit 24</span>
+        </div>
+        <div class="dc" onclick="sd('p1','thu',event)">
+          <div class="dc-day">Thu</div>
+          <div class="dc-name">Push B + Run</div><span class="b bpu">Home</span>
+        </div>
+        <div class="dc" onclick="sd('p1','fri',event)">
+          <div class="dc-day">Fri</div>
+          <div class="dc-name">Pull B + Run</div><span class="b bpl">Home</span>
+        </div>
+        <div class="dc" onclick="sd('p1','sat',event)">
+          <div class="dc-day">Sat</div>
+          <div class="dc-name">Legs B + Trail</div><span class="b blg">Home</span>
+        </div>
+        <div class="dc" onclick="sd('p1','sun',event)">
+          <div class="dc-day">Sun</div>
+          <div class="dc-name">Rest</div><span class="b brs">Rest</span>
+        </div>
+      </div>
+      <div id="det-p1" class="detail hidden"></div>
+    </div>
+
+    <div id="p2" class="hidden">
+      <div class="ph-title">Phase 3 — Elite</div>
+      <div class="ph-sub">Run commute to Fit 24 Monday–Friday (upper body only at the gym). Drive to Fit 24 on Saturday
+        for a dedicated, full, fresh leg session. You are bigger, leaner, and back to half-marathon aerobic fitness
+        simultaneously.</div>
+      <div class="ph-pills">
+        <span class="pill pr">13-mile run commute daily</span>
+        <span class="pill pm">Peak strength loads</span>
+        <span class="pill pg">Saturday legs at Fit 24</span>
+      </div>
+      <div class="callout"><strong>Nutrition is everything here:</strong> Running 65 miles/week while lifting 6 days
+        means your body needs fuel to hold muscle. Target 1g protein per lb of bodyweight daily. If your weight drops
+        more than 1 lb/week, add a meal — you're burning more than you think.</div>
+      <div class="dgrid">
+        <div class="dc" onclick="sd('p2','mon',event)">
+          <div class="dc-day">Mon</div>
+          <div class="dc-name">Push A</div><span class="b brn">Run + Fit 24</span>
+        </div>
+        <div class="dc" onclick="sd('p2','tue',event)">
+          <div class="dc-day">Tue</div>
+          <div class="dc-name">Pull A</div><span class="b brn">Run + Fit 24</span>
+        </div>
+        <div class="dc" onclick="sd('p2','wed',event)">
+          <div class="dc-day">Wed</div>
+          <div class="dc-name">Push B</div><span class="b brn">Run + Fit 24</span>
+        </div>
+        <div class="dc" onclick="sd('p2','thu',event)">
+          <div class="dc-day">Thu</div>
+          <div class="dc-name">Pull B</div><span class="b brn">Run + Fit 24</span>
+        </div>
+        <div class="dc" onclick="sd('p2','fri',event)">
+          <div class="dc-day">Fri</div>
+          <div class="dc-name">Full Upper</div><span class="b brn">Run + Fit 24</span>
+        </div>
+        <div class="dc" onclick="sd('p2','sat',event)">
+          <div class="dc-day">Sat</div>
+          <div class="dc-name">Legs — Full</div><span class="b bfit">Drive Fit 24</span>
+        </div>
+        <div class="dc" onclick="sd('p2','sun',event)">
+          <div class="dc-day">Sun</div>
+          <div class="dc-name">Rest</div><span class="b brs">Rest</span>
+        </div>
+      </div>
+      <div id="det-p2" class="detail hidden"></div>
+    </div>
+
+  </div>
+
+  <script>
+    const D = {
+      p0: {
+        mon: {
+          loc: "lh", locLabel: "Home gym", title: "Monday — Push A (Chest focus)", cardio: "20 min low-impact cardio after lifting — bike, rower, or brisk walk. Conversational pace only.", secs: [
+            { l: "Chest", ex: [{ n: "Dumbbell bench press", s: "4 × 10–12" }, { n: "Incline dumbbell press", s: "3 × 10" }, { n: "Dumbbell fly or fly machine", s: "3 × 12" }, { n: "Push-ups — burnout", s: "1 × max" }] },
+            { l: "Triceps", ex: [{ n: "Overhead dumbbell extension", s: "3 × 12" }, { n: "Dumbbell kickback", s: "3 × 12" }, { n: "Dips (if dip bar available)", s: "3 × max" }] },
+            { l: "Core", ex: [{ n: "Plank", s: "3 × 40s" }, { n: "Dead bug", s: "3 × 10/side" }] }
+          ], note: "First session sets the baseline. Start lighter than your ego wants. You'll know by set 3 if the weight is right. Leave 1–2 reps in the tank on every set."
+        },
+        tue: {
+          loc: "lh", locLabel: "Home gym", title: "Tuesday — Pull A (Back focus)", cardio: "20 min cardio after lifting. If your back is pumped, the bike is the best option — no spinal load.", secs: [
+            { l: "Back", ex: [{ n: "Pull-ups", s: "4 × max reps" }, { n: "Dumbbell bent-over row", s: "4 × 10" }, { n: "Single-arm dumbbell row", s: "3 × 10/side" }, { n: "Dumbbell pullover", s: "3 × 12" }] },
+            { l: "Biceps", ex: [{ n: "Dumbbell curl", s: "3 × 12" }, { n: "Hammer curl", s: "3 × 12" }, { n: "Incline dumbbell curl", s: "3 × 10" }] },
+            { l: "Rear delts", ex: [{ n: "Band face pulls", s: "3 × 20" }, { n: "Rear delt fly", s: "3 × 15" }] }
+          ], note: "Pull-ups are the most important movement in your home gym. If you can do fewer than 5, do negatives: jump to the top, lower yourself for 5 full seconds. Do that until you're hitting 8+."
+        },
+        wed: {
+          loc: "lh", locLabel: "Home gym", title: "Wednesday — Legs A (Quad focus)", cardio: "20 min walk or very light bike after lifting. No running — legs are already taxed.", secs: [
+            { l: "Quads", ex: [{ n: "Goblet squat", s: "4 × 12" }, { n: "Dumbbell split squat", s: "4 × 10/leg" }, { n: "Walking lunges", s: "3 × 12/leg" }, { n: "Wall sit", s: "3 × 45s" }] },
+            { l: "Hamstrings & glutes", ex: [{ n: "Romanian deadlift", s: "4 × 10" }, { n: "Hip thrust on bench", s: "4 × 12" }, { n: "Glute bridge", s: "3 × 15" }] },
+            { l: "Calves", ex: [{ n: "Standing calf raise", s: "4 × 20" }] }
+          ], note: "35lbs will feel light on squats within 2 weeks. This is the primary reason to invest in heavier adjustable dumbbells early — leg growth requires progressive loading."
+        },
+        thu: {
+          loc: "lh", locLabel: "Home gym", title: "Thursday — Push B (Shoulder focus)", cardio: "20 min cardio after lifting. Slightly higher effort than earlier in the week — your body is adapted to the load.", secs: [
+            { l: "Shoulders", ex: [{ n: "Dumbbell overhead press", s: "4 × 10" }, { n: "Lateral raises", s: "5 × 15" }, { n: "Arnold press", s: "3 × 10" }, { n: "Front raise", s: "3 × 12" }] },
+            { l: "Chest (secondary)", ex: [{ n: "Incline dumbbell press", s: "3 × 10" }, { n: "Dumbbell fly", s: "3 × 12" }] },
+            { l: "Triceps", ex: [{ n: "Dips", s: "3 × max" }, { n: "Overhead extension", s: "3 × 12" }, { n: "Kickback", s: "3 × 12" }] }
+          ], note: "Lateral raises at 5 sets drive shoulder width more than any other movement. Hold the top position for 1 second on each rep. Keep rest to 60s between sets."
+        },
+        fri: {
+          loc: "lh", locLabel: "Home gym", title: "Friday — Pull B (Arms focus)", cardio: "20 min easy cardio. End of the 5-day lifting week — this cardio should feel restorative, not hard.", secs: [
+            { l: "Back (heavy)", ex: [{ n: "Pull-ups — add weight if possible", s: "4 × 6–8" }, { n: "Dumbbell row — heaviest available", s: "4 × 8/side" }] },
+            { l: "Biceps — high volume", ex: [{ n: "Dumbbell curl", s: "4 × 10" }, { n: "Hammer curl", s: "3 × 12" }, { n: "Concentration curl", s: "3 × 10/side" }, { n: "21s", s: "2 sets" }] },
+            { l: "Core", ex: [{ n: "Hanging knee raise", s: "3 × 12" }, { n: "Hollow body hold", s: "3 × 25s" }, { n: "Side plank", s: "3 × 30s/side" }] }
+          ], note: "21s: 7 reps bottom half, 7 top half, 7 full range. One of the best bicep builders with dumbbells. Control the eccentric on every rep."
+        },
+        sat: {
+          loc: "lh", locLabel: "Home gym", title: "Saturday — Legs B (Posterior chain)", cardio: "20 min walk on the gravel trail after lifting — fresh air, low effort, first exposure to the trail.", secs: [
+            { l: "Posterior focus", ex: [{ n: "Romanian deadlift", s: "4 × 10" }, { n: "Hip thrust on bench", s: "5 × 12" }, { n: "Bulgarian split squat", s: "4 × 10/leg" }, { n: "Nordic curl (feet under couch)", s: "3 × 6" }, { n: "Calf raises", s: "5 × 20" }] }
+          ], note: "Hip thrusts with a dumbbell across your lap are underrated for full lower body growth. Hold the top for 1 second, squeeze hard. These will be sore tomorrow — that's correct."
+        },
+        sun: { loc: "lr", locLabel: "Rest", title: "Sunday — Rest", note: "Walk if you feel like it. Nothing structured. Six hard sessions per week demands genuine recovery on the seventh day." }
+      },
+      p1: {
+        mon: {
+          loc: "lf", locLabel: "Fit 24", title: "Monday — Push A at Fit 24 (Chest)", cardio: "Drive to gym. No run on gym days this phase.", secs: [
+            { l: "Chest — barbell unlocked", ex: [{ n: "Barbell bench press", s: "5 × 5 — add 5 lbs each week" }, { n: "Incline barbell or DB press", s: "4 × 8" }, { n: "Cable chest fly", s: "4 × 12" }, { n: "Weighted dips", s: "3 × 8" }, { n: "Cable crossover — low to high", s: "3 × 15" }] },
+            { l: "Triceps", ex: [{ n: "Skull crushers", s: "3 × 10" }, { n: "Tricep pushdown — rope", s: "4 × 12" }, { n: "Overhead cable extension", s: "3 × 12" }] },
+            { l: "Core", ex: [{ n: "Cable crunch", s: "4 × 15" }, { n: "Ab wheel rollout", s: "3 × 10" }] }
+          ], note: "The barbell bench press is the unlock of this entire phase. Track your weight every session. Progressive overload — adding 5 lbs every week — is the mechanism that forces your body to grow. Without it, you're just exercising."
+        },
+        tue: {
+          loc: "lf", locLabel: "Fit 24", title: "Tuesday — Pull A at Fit 24 (Back)", cardio: "Drive to gym.", secs: [
+            { l: "Back — deadlift enters", ex: [{ n: "Barbell deadlift", s: "4 × 5 — the key lift" }, { n: "Weighted pull-ups", s: "4 × 6–8" }, { n: "Barbell or cable row", s: "4 × 8" }, { n: "Lat pulldown — wide grip", s: "3 × 10" }, { n: "Straight-arm cable pulldown", s: "3 × 12" }] },
+            { l: "Biceps", ex: [{ n: "Barbell curl", s: "4 × 8" }, { n: "Incline dumbbell curl", s: "3 × 10" }, { n: "Cable curl", s: "3 × 12" }] },
+            { l: "Rear delts", ex: [{ n: "Face pulls", s: "4 × 20" }, { n: "Rear delt fly — machine or DB", s: "3 × 15" }] }
+          ], note: "The deadlift is the single best mass-building movement in existence. It hits every posterior chain muscle simultaneously. Form first: bar over mid-foot, hinge at the hips, chest up, bar stays in contact with your legs the whole pull."
+        },
+        wed: {
+          loc: "lf", locLabel: "Fit 24", title: "Wednesday — Legs A at Fit 24 (Quads)", cardio: "Drive to gym.", secs: [
+            { l: "Quads — squat rack", ex: [{ n: "Barbell back squat", s: "5 × 5 — add 5 lbs each week" }, { n: "Leg press", s: "4 × 10" }, { n: "Hack squat", s: "3 × 10" }, { n: "Leg extension", s: "3 × 15" }] },
+            { l: "Hamstrings", ex: [{ n: "Romanian deadlift", s: "4 × 8" }, { n: "Leg curl — seated or lying", s: "4 × 12" }] },
+            { l: "Calves", ex: [{ n: "Standing calf raise", s: "5 × 20" }, { n: "Seated calf raise", s: "3 × 20" }] }
+          ], note: "Squat and deadlift in the same week is the foundation of every serious strength program. Together they hit quads, hamstrings, glutes, lower back, and core. Everything else is supporting cast."
+        },
+        thu: {
+          loc: "lh", locLabel: "Home gym + 3–4 mile run", title: "Thursday — Push B at home + short run", cardio: "3–4 mile easy run before or after lifting. Conversational pace, no intervals.", secs: [
+            { l: "Shoulders (home gym)", ex: [{ n: "Dumbbell overhead press", s: "4 × 10" }, { n: "Lateral raises", s: "5 × 15" }, { n: "Arnold press", s: "3 × 10" }, { n: "Rear delt fly", s: "3 × 15" }] },
+            { l: "Chest secondary", ex: [{ n: "Incline dumbbell press", s: "3 × 10" }, { n: "Fly machine or dumbbell fly", s: "3 × 12" }] },
+            { l: "Triceps", ex: [{ n: "Dips", s: "4 × max" }, { n: "Overhead extension", s: "3 × 12" }] }
+          ], note: "Running returns here for the first time. Keep it honest — 3 to 4 miles at a conversational pace. Your aerobic base hasn't disappeared; it just needs a few weeks to come back online."
+        },
+        fri: {
+          loc: "lh", locLabel: "Home gym + 3–4 mile run", title: "Friday — Pull B at home + short run", cardio: "3–4 mile easy run. Friday is the lightest training day of the week by design.", secs: [
+            { l: "Back + arms (home gym)", ex: [{ n: "Pull-ups — max effort sets", s: "5 × max" }, { n: "Dumbbell row", s: "4 × 10/side" }, { n: "EZ bar or dumbbell curl", s: "4 × 10" }, { n: "Hammer curl", s: "3 × 12" }, { n: "21s", s: "2 sets" }] },
+            { l: "Core", ex: [{ n: "Hanging knee raise", s: "3 × 12" }, { n: "Pallof press", s: "3 × 10/side" }] }
+          ], note: "Friday is deliberately lower intensity than Mon–Wed. You've done 3 heavy barbell sessions. Friday exists to add volume and end the week without burning out before Saturday."
+        },
+        sat: {
+          loc: "lh", locLabel: "Home gym + trail run", title: "Saturday — Legs B at home + trail run", cardio: "Trail run first: 45–70 min easy on the gravel trail. Build by 10 min every 2 weeks. Wk 4: 45 min → Wk 8: 70 min.", secs: [
+            { l: "Home gym — posterior chain (after run)", ex: [{ n: "Romanian deadlift — heavy", s: "4 × 8" }, { n: "Hip thrust on bench", s: "5 × 12" }, { n: "Bulgarian split squat", s: "4 × 8/leg" }, { n: "Nordic curl", s: "3 × 6" }, { n: "Glute-ham raise or back extension", s: "3 × 12" }, { n: "Calf raises", s: "5 × 20" }] }
+          ], note: "Run first while legs are fresh, then lift. Saturday is your highest overall volume day. Eat a full meal before the run and protein within 45 minutes of finishing the lift."
+        },
+        sun: { loc: "lr", locLabel: "Rest", title: "Sunday — Rest", note: "Phase 2 is where real body composition change begins. Recovery quality directly affects how much muscle you retain while leaning out. Eight-plus hours of sleep is not optional." }
+      },
+      p2: {
+        mon: {
+          loc: "lt", locLabel: "Run to Fit 24 + run home", title: "Monday — Push A (Chest) — run commute", cardio: "6.5 miles to gym + 6.5 miles home. Run to gym at easy warm-up pace. Run home is your cool-down.", secs: [
+            { l: "Chest — peak loads", ex: [{ n: "Barbell bench press", s: "5 × 4–5 — heaviest of the program" }, { n: "Incline barbell press", s: "4 × 6–8" }, { n: "Cable fly", s: "4 × 12" }, { n: "Weighted dips", s: "3 × 8" }, { n: "Cable crossover", s: "3 × 15" }] },
+            { l: "Triceps", ex: [{ n: "Skull crushers", s: "4 × 8" }, { n: "Tricep pushdown — rope", s: "3 × 12" }, { n: "Overhead cable extension", s: "3 × 10" }] },
+            { l: "Core", ex: [{ n: "Ab wheel", s: "3 × 10" }, { n: "Weighted cable crunch", s: "4 × 15" }, { n: "Hanging leg raise", s: "3 × 12" }] }
+          ], note: "You arrive pre-warmed from 6.5 miles. Your bench numbers will be slightly lower than if fresh — that's fine and expected. Consistent training under real-world conditions builds more functional strength than gym-only training ever will."
+        },
+        tue: {
+          loc: "lt", locLabel: "Run to Fit 24 + run home", title: "Tuesday — Pull A (Back) — run commute", cardio: "6.5 miles easy each way. Back-to-back 13-mile days — keep both runs genuinely easy.", secs: [
+            { l: "Back — peak loads", ex: [{ n: "Barbell deadlift", s: "4 × 4 — heaviest of the program" }, { n: "Weighted pull-ups", s: "4 × 5–6" }, { n: "Barbell row", s: "4 × 6" }, { n: "Lat pulldown", s: "3 × 10" }, { n: "Straight-arm cable pulldown", s: "3 × 12" }] },
+            { l: "Biceps", ex: [{ n: "Barbell curl", s: "4 × 8" }, { n: "Incline dumbbell curl", s: "3 × 10" }, { n: "Cable curl", s: "3 × 12" }] },
+            { l: "Rear delts", ex: [{ n: "Face pulls", s: "5 × 20" }] }
+          ], note: "Deadlifting after a 6.5-mile run requires a proper warm-up. Spend 5 minutes on hip hinges, leg swings, and light RDL before touching the bar. Never skip this when you arrive pre-fatigued."
+        },
+        wed: {
+          loc: "lt", locLabel: "Run to Fit 24 + run home", title: "Wednesday — Push B (Shoulders) — run commute", cardio: "6.5 miles to gym — pick up the pace the last 2 miles (tempo effort). Run home easy.", secs: [
+            { l: "Shoulders — high volume", ex: [{ n: "Barbell overhead press", s: "5 × 6" }, { n: "Lateral raises", s: "5 × 20" }, { n: "Cable lateral raise", s: "4 × 15" }, { n: "Upright row", s: "3 × 12" }, { n: "Arnold press", s: "3 × 10" }] },
+            { l: "Chest secondary", ex: [{ n: "Incline barbell or DB press", s: "3 × 8" }, { n: "Fly machine or cable fly", s: "3 × 12" }] },
+            { l: "Triceps", ex: [{ n: "Overhead cable extension", s: "4 × 10" }, { n: "Pushdown superset", s: "3 × 12" }] }
+          ], note: "Shoulder width is built almost entirely through lateral raises — 5 sets at 20 reps is a lot but the muscle responds to volume more than intensity. Hold the top of each rep for 1 second."
+        },
+        thu: {
+          loc: "lt", locLabel: "Run to Fit 24 + run home", title: "Thursday — Pull B (Arms focus) — run commute", cardio: "6.5 miles easy each way. Thursday is the recovery day of the run week — both runs easy.", secs: [
+            { l: "Back — moderate", ex: [{ n: "Pull-ups", s: "4 × max" }, { n: "Cable or machine row", s: "4 × 10" }, { n: "Single-arm dumbbell row", s: "3 × 10/side" }] },
+            { l: "Biceps — peak volume", ex: [{ n: "EZ bar curl", s: "4 × 10" }, { n: "Preacher curl", s: "4 × 10" }, { n: "Cable curl", s: "3 × 12" }, { n: "21s", s: "2 sets" }] },
+            { l: "Core", ex: [{ n: "Pallof press", s: "3 × 10/side" }, { n: "Cable crunch", s: "4 × 15" }, { n: "Hanging leg raise", s: "3 × 12" }] }
+          ], note: "Arms grow on high volume and short rest. Keep rest to 45–60s between bicep sets. The pump is not vanity — it signals blood flow and nutrient delivery to the muscle."
+        },
+        fri: {
+          loc: "lt", locLabel: "Run to Fit 24 + run home", title: "Friday — Full Upper — run commute", cardio: "6.5 miles easy each way. End of the 5-day run commute. Both runs easy — no heroics.", secs: [
+            { l: "Full upper — maintenance volume", ex: [{ n: "Barbell bench press", s: "3 × 6" }, { n: "Barbell overhead press", s: "3 × 8" }, { n: "Weighted pull-ups", s: "3 × max" }, { n: "Cable row", s: "3 × 10" }, { n: "Lateral raises", s: "3 × 15" }, { n: "Barbell curl", s: "3 × 10" }, { n: "Tricep pushdown", s: "3 × 12" }] }
+          ], note: "Friday is not a max-effort day. You've run 52 miles this week and lifted 4 times. The goal is quality volume and ending the week strong — not breaking personal records. Save that for Monday."
+        },
+        sat: {
+          loc: "lf", locLabel: "Drive to Fit 24", title: "Saturday — Full Leg Day at Fit 24 (fresh)", cardio: "No running today. Drive to Fit 24, train legs completely fresh, drive home.", secs: [
+            { l: "Quads — peak", ex: [{ n: "Barbell back squat", s: "5 × 5 — heaviest of the program" }, { n: "Hack squat", s: "4 × 8" }, { n: "Leg press", s: "4 × 10" }, { n: "Leg extension", s: "3 × 15" }, { n: "Walking lunge", s: "3 × 12/leg" }] },
+            { l: "Posterior chain", ex: [{ n: "Romanian deadlift", s: "4 × 8" }, { n: "Leg curl", s: "4 × 12" }, { n: "Barbell hip thrust", s: "4 × 10" }] },
+            { l: "Calves", ex: [{ n: "Standing calf raise", s: "5 × 20" }, { n: "Seated calf raise", s: "3 × 20" }] }
+          ], note: "This is the most important structural decision in Phase 3. Legs trained fresh with a barbell on Saturday will grow significantly faster than legs trained after a 6.5-mile run. Drive, don't run. The rest of the week you run everywhere — Saturday is the one exception."
+        },
+        sun: { loc: "lr", locLabel: "Rest", title: "Sunday — Rest", note: "Week 12 is a full deload: cut all sets by 40%, keep the same weights, no extra cardio. Your body consolidates 11 weeks of adaptation during that final recovery week. Don't skip it." }
+      }
+    };
+
+    let cp = 0;
+    function setP(i) {
+      document.querySelectorAll('.pt').forEach((b, j) => b.classList.toggle('on', j === i));
+      ['p0', 'p1', 'p2'].forEach((id, j) => document.getElementById(id).classList.toggle('hidden', j !== i));
+      cp = i;
+    }
+    function sd(phase, day, e) {
+      const data = D[phase][day];
+      const det = document.getElementById('det-' + phase);
+      document.querySelectorAll('#' + phase + ' .dc').forEach(c => c.classList.remove('on'));
+      e.currentTarget.classList.add('on');
+      if (!data) { det.classList.add('hidden'); return; }
+      let h = '<div class="det-title">' + data.title + '</div>';
+      h += '<span class="loc-tag ' + data.loc + '">' + data.locLabel + '</span>';
+      if (data.cardio) h += '<div class="cardio-box"><strong>Cardio</strong><br><span>' + data.cardio + '</span></div>';
+      if (data.secs) {
+        data.secs.forEach(s => {
+          h += '<div class="sec-lbl">' + s.l + '</div>';
+          s.ex.forEach(ex => { h += '<div class="ex-row"><span class="ex-n">' + ex.n + '</span><span class="ex-s">' + ex.s + '</span></div>'; });
+        });
+      }
+      if (data.note) h += '<div class="note-box">' + data.note + '</div>';
+      det.innerHTML = h;
+      det.classList.remove('hidden');
+    }
+  </script>
+</body>
+
+</html>
