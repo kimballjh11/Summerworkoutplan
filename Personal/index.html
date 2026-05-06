@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Training Plan</title>
+  <style>
+    :root {
+      --color-text-primary: #1a1a1a;
+      --color-text-secondary: #0d0e0e;
+      --color-text-tertiary: #050606;
+      --color-background-primary: #ffffff;
+      --color-background-secondary: #f3f4f6;
+      --color-background-success: #dcfce7;
+      --color-text-success: #15803d;
+      --color-border-success: #86efac;
+      --color-background-warning: #fef9c3;
+      --color-text-warning: #a16207;
+      --color-border-warning: #fde047;
+      --color-background-info: #dbeafe;
+      --color-text-info: #1d4ed8;
+      --color-border-info: #93c5fd;
+      --color-background-danger: #fee2e2;
+      --color-text-danger: #b91c1c;
+      --color-border-danger: #fca5a5;
+      --color-border-tertiary: #e5e7eb;
+      --color-border-secondary: #d1d5db;
+      --border-radius-md: 8px;
+      --border-radius-lg: 12px;
+      --font-sans: system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: #7a7777;
+      color: var(--color-text-primary);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--color-text-secondary);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .ptabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 1.25rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+
+    .ptabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pt {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pt {
+      padding: 7px 16px;
+      border-radius: var(--border-radius-md);
+      border: 1px solid var(--color-border-secondary);
+      background: var(--color-background-primary);
+      color: var(--color-text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all .15s;
+      font-family: var(--font-sans);
+    }
+
+    .pt:hover {
+      border-color: #9ca3af;
+    }
+
+    .pt.on {
+      background: var(--color-background-success);
+      color: var(--color-text-success);
+      border-color: var(--color-border-success);
+    }
+
+    .ph-title {
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: 4px;
+    }
+
+    .ph-sub {
+      font-size: 14px;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+      margin-bottom: .75rem;
+    }
+
+    .ph-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: var(--border-radius-md);
+    }
+
+    .pm {
+      background: var(--color-background-warning);
+      color: var(--color-text-warning);
+    }
+
+    .pr {
+      background: var(--color-background-info);
+      color: var(--color-text-info);
+    }
+
+    .pg {
+      background: var(--color-background-success);
+      color: var(--color-text-success);
+    }
+
+    .callout {
+      border: 1px solid var(--color-border-tertiary);
+      border-radius: var(--border-radius-md);
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      background: var(--color-background-primary);
+    }
+
+    .callout strong {
+      color: var(--color-text-primary);
+      font-weight: 500;
+    }
+
+    .dgrid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .dgrid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .dc {
+      background: var(--color-background-primary);
+      border: 1px solid var(--color-border-tertiary);
+      border-radius: var(--border-radius-lg);
+      padding: 10px 6px;
+      cursor: pointer;
+      transition: border-color .15s;
+      text-align: center;
+    }
+
+    .dc:hover {
+      border-color: var(--color-border-secondary);
+    }
+
+    .dc.on {
+      border: 2px solid var(--color-border-success);
+    }
+
+    .dc-day {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--color-text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 4px;
+    }
+
+    .dc-name {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      margin-bottom: 5px;
+      line-height: 1.3;
+    }
+
+    .b {
+      display: inline-block;
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: var(--border-radius-md);
+      font-weight: 500;
+      margin-top: 1px;
+    }
+
+    .bpu {
+      background: var(--color-background-warning);
+      color: var(--color-text-warning);
+    }
+
+    .bpl {
+      background: var(--color-background-success);
+      color: var(--color-text-success);
+    }
+
+    .blg {
+      background: var(--color-background-danger);
+      color: var(--color-text-danger);
+    }
+
+    .brn {
+      background: var(--color-background-info);
+      color: var(--color-text-info);
+    }
+
+    .brs {
+      background: var(--color-background-secondary);
+      color: var(--color-text-secondary);
+    }
+
+    .bfit {
+      background: var(--color-background-success);
+      color: var(--color-text-success);
+    }
+
+    .detail {
+      background: var(--color-background-primary);
+      border: 1px solid var(--color-border-tertiary);
+      border-radius: var(--border-radius-lg);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .det-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      margin-bottom: .6rem;
+    }
+
+    .loc-tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: var(--border-radius-md);
+      margin-bottom: .75rem;
+      font-weight: 500;
+    }
+
+    .lh {
+      background: var(--color-background-warning);
+      color: var(--color-text-warning);
+    }
+
+    .lf {
+      background: var(--color-background-success);
+      color: var(--color-text-success);
+    }
+
+    .lt {
+      background: var(--color-background-info);
+      color: var(--color-text-info);
+    }
+
+    .lr {
+      background: var(--color-background-secondary);
+      color: var(--color-text-secondary);
+    }
+
+    .cardio-box {
+      background: var(--color-background-info);
+      border-radius: var(--border-radius-md);
+      padding: 10px 14px;
+      margin-bottom: .75rem;
+      font-size: 13px;
+      color: var(--color-text-primary);
+      line-height: 1.5;
+    }
+
+    .cardio-box span {
+      color: var(--color-text-secondary);
+    }
+
+    .sec-lbl {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--color-text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      margin: 1rem 0 5px;
+    }
+
+    .ex-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--color-border-tertiary);
+      font-size: 13px;
+    }
+
+    .ex-row:last-child {
+      border-bottom: none;
+    }
+
+    .ex-n {
+      color: var(--color-text-primary);
+    }
+
+    .ex-s {
+      color: var(--color-text-secondary);
+      font-size: 12px;
+      margin-left: 8px;
+      white-space: nowrap;
+    }
+
+    .note-box {
+      background: var(--color-background-secondary);
+      border-radius: var(--border-radius-md);
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+      margin-top: .75rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Marathon plan (#p3) — scoped to avoid colliding with existing classes */
+    #p3 .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 1.25rem; }
+    #p3 .stat-card { background: #ebebea; border-radius: 8px; padding: 14px; }
+    #p3 .stat-label { font-size: 12px; color: #888780; margin-bottom: 4px; }
+    #p3 .stat-value { font-size: 16px; font-weight: 500; color: #1a1a18; }
+    #p3 .phase-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.25rem; align-items: center; }
+    #p3 .legend-label { font-size: 12px; color: #888780; margin-right: 4px; }
+    #p3 .phase-pill { font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+    #p3 .week-grid { display: grid; grid-template-columns: repeat(13, 1fr); gap: 6px; margin-bottom: 1.25rem; }
+    #p3 .week-btn { cursor: pointer; border: 0.5px solid #d3d1c7; border-radius: 8px; padding: 10px 6px; background: #fff; text-align: center; transition: border-color 0.15s; }
+    #p3 .week-btn:hover { border-color: #b4b2a9; }
+    #p3 .week-btn.selected { border-width: 2px; }
+    #p3 .week-num { font-size: 11px; color: #888780; margin-bottom: 3px; font-weight: 500; }
+    #p3 .week-mi { font-size: 13px; font-weight: 500; color: #1a1a18; }
+    #p3 .week-unit { font-size: 10px; color: #b4b2a9; }
+    #p3 .detail-wrap { border: 0.5px solid #d3d1c7; border-radius: 12px; overflow: hidden; margin-bottom: 1.5rem; background: #fff; }
+    #p3 .detail-header { padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    #p3 .detail-title { font-size: 13px; font-weight: 500; }
+    #p3 .detail-sub { font-size: 12px; margin-left: 12px; opacity: 0.8; }
+    #p3 .detail-long { font-size: 12px; opacity: 0.8; }
+    #p3 .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+    #p3 .day-cell { padding: 12px 8px; text-align: center; }
+    #p3 .day-cell:not(:last-child) { border-right: 0.5px solid #d3d1c7; }
+    #p3 .day-name { font-size: 11px; color: #888780; margin-bottom: 6px; font-weight: 500; }
+    #p3 .day-type-pill { font-size: 10px; padding: 2px 6px; border-radius: 20px; font-weight: 500; display: inline-block; margin-bottom: 6px; }
+    #p3 .day-miles { font-size: 14px; font-weight: 500; color: #1a1a18; margin-bottom: 3px; }
+    #p3 .day-pace { font-size: 10px; color: #b4b2a9; }
+    #p3 .day-lift { font-size: 10px; color: #888780; margin-top: 4px; border-top: 0.5px solid #d3d1c7; padding-top: 4px; }
+    #p3 .chart-section { margin-bottom: 1.5rem; background: #fff; border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem; }
+    #p3 .chart-label { font-size: 12px; color: #888780; margin-bottom: 10px; }
+    #p3 .chart-wrap { position: relative; width: 100%; height: 180px; }
+    #p3 .rules-section { border-top: 0.5px solid #d3d1c7; padding-top: 1.25rem; }
+    #p3 .rules-label { font-size: 12px; color: #888780; margin-bottom: 10px; }
+    #p3 .rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    #p3 .rule-card { background: #ebebea; border-radius: 8px; padding: 14px; }
+    #p3 .rule-title { font-size: 13px; font-weight: 500; margin-bottom: 4px; color: #1a1a18; }
+    #p3 .rule-body { font-size: 13px; color: #888780; line-height: 1.5; }
+    @media (max-width: 700px) {
+      #p3 .stat-grid { grid-template-columns: repeat(2, 1fr); }
+      #p3 .week-grid { grid-template-columns: repeat(7, 1fr); }
+      #p3 .days-grid { grid-template-columns: repeat(4, 1fr); }
+      #p3 .rules-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <h1>Training Plan</h1>
+    <p class="subtitle">13-week program built around the marathon plan. Lifting is structured around the run schedule —
+      Tuesday off-days carry the heaviest lifts, easy run days carry secondary push/pull work, Friday rests for the long
+      run. Click any day to see the full session.</p>
+
+    <div class="ptabs">
+      <button class="pt on" onclick="setP(0)">Phase 1 — Foundation Lift (Wks 1–3)</button>
+      <button class="pt" onclick="setP(1)">Phase 2 — Barbell Build (Wks 4–7)</button>
+      <button class="pt" onclick="setP(2)">Phase 3 — Race Build (Wks 8–13)</button>
+      <button class="pt" onclick="setP(3)">Marathon — 13-Week Plan</button>
+    </div>
+
+    <div id="p0">
+      <div class="ph-title">Phase 1 — Foundation Lift (Wks 1–3 · Base Rebuild)</div>
+      <div class="ph-sub">Marathon mileage 15–20/week, easy efforts only. Home gym for all lifts. Tuesday is the
+        keystone — off from running, fresh legs, your one heavy lower-body session. Push/pull work fills in after the
+        easy and medium runs. Four lift days total.</div>
+      <div class="ph-pills">
+        <span class="pill pm">Tue = heavy lower</span>
+        <span class="pill pg">Home gym only</span>
+        <span class="pill pr">4 lifts / 4 runs</span>
+      </div>
+      <div class="callout"><strong>The rule:</strong> Lift the off-day Tuesday hard. Lift after runs Mon/Wed/Thu, never
+        before. Friday and Sunday are sacred — Friday protects Saturday's long run, Sunday is full recovery.</div>
+      <div class="dgrid">
+        <div class="dc" onclick="sd('p0','mon',event)">
+          <div class="dc-day">Mon</div>
+          <div class="dc-name">Push + Easy run</div><span class="b bpu">Push</span>
+        </div>
+        <div class="dc" onclick="sd('p0','tue',event)">
+          <div class="dc-day">Tue</div>
+          <div class="dc-name">HEAVY Lower</div><span class="b blg">Off-day lift</span>
+        </div>
+        <div class="dc" onclick="sd('p0','wed',event)">
+          <div class="dc-day">Wed</div>
+          <div class="dc-name">Pull + Medium run</div><span class="b bpl">Pull</span>
+        </div>
+        <div class="dc" onclick="sd('p0','thu',event)">
+          <div class="dc-day">Thu</div>
+          <div class="dc-name">Shoulders + Easy run</div><span class="b bpu">Push</span>
+        </div>
+        <div class="dc" onclick="sd('p0','fri',event)">
+          <div class="dc-day">Fri</div>
+          <div class="dc-name">Rest</div><span class="b brs">Rest</span>
+        </div>
+        <div class="dc" onclick="sd('p0','sat',event)">
+          <div class="dc-day">Sat</div>
+          <div class="dc-name">Long Run 5–7 mi</div><span class="b brn">Run</span>
+        </div>
+        <div class="dc" onclick="sd('p0','sun',event)">
+          <div class="dc-day">Sun</div>
+          <div class="dc-name">Rest</div><span class="b brs">Rest</span>
+        </div>
+      </div>
+      <div id="det-p0" class="detail hidden"></div>
+    </div>
+
+    <div id="p1" class="hidden">
+      <div class="ph-title">Phase 2 — Barbell Build (Wks 4–7 · Base Build + Cutback)</div>
+      <div class="ph-sub">Marathon mileage builds 22→28, then a 22 cutback in Wk 7. Fit 24 unlocks the barbell. Tuesday
+        becomes the most important lift session of the program — Squat + Deadlift on completely fresh legs. Bench moves
+        to Monday, pull and shoulders fill the other run days.</div>
+      <div class="ph-pills">
+        <span class="pill pm">Tue = Squat + Deadlift</span>
+        <span class="pill pg">Fit 24 unlocks barbell</span>
+        <span class="pill pr">Wk 7 cutback</span>
+      </div>
+      <div class="callout"><strong>Overload rule:</strong> Add 5 lbs every week to squat, bench, and deadlift. Track
+        every set. If you miss reps, repeat the weight next week before adding. Tuesday's fresh-leg barbell session is
+        what drives the strength curve — guard it.</div>
+      <div class="dgrid">
+        <div class="dc" onclick="sd('p1','mon',event)">
+          <div class="dc-day">Mon</div>
+          <div class="dc-name">Bench + Easy run</div><span class="b bpu">Push</span>
+        </div>
+        <div class="dc" onclick="sd('p1','tue',event)">
+          <div class="dc-day">Tue</div>
+          <div class="dc-name">Squat + DL @ Fit 24</div><span class="b blg">Off-day lift</span>
+        </div>
+        <div class="dc" onclick="sd('p1','wed',event)">
+          <div class="dc-day">Wed</div>
+          <div class="dc-name">Pull + Medium run</div><span class="b bpl">Pull</span>
+        </div>
+        <div class="dc" onclick="sd('p1','thu',event)">
+          <div class="dc-day">Thu</div>
+          <div class="dc-name">Shoulders + Easy run</div><span class="b bpu">Push</span>
+        </div>
+        <div class="dc" onclick="sd('p1','fri',event)">
+          <div class="dc-day">Fri</div>
+          <div class="dc-name">Rest</div><span class="b brs">Rest</span>
+        </div>
+        <div class="dc" onclick="sd('p1','sat',event)">
+          <div class="dc-day">Sat</div>
+          <div class="dc-name">Long Run 8–11 mi</div><span class="b brn">Run</span>
+        </div>
+        <div class="dc" onclick="sd('p1','sun',event)">
+          <div class="dc-day">Sun</div>
+          <div class="dc-name">Rest</div><span class="b brs">Rest</span>
+        </div>
+      </div>
+      <div id="det-p1" class="detail hidden"></div>
+    </div>
+
+    <div id="p2" class="hidden">
+      <div class="ph-title">Phase 3 — Race Build (Wks 8–13 · Marathon Build + Peak/Taper)</div>
+      <div class="ph-sub">Marathon mileage 30–40/week. Running takes priority — lifting drops to maintenance: Tuesday
+        full-body at Fit 24 plus a short Thursday upper. Wk 11 cutback, Wk 12 peak (40 mi / 20 mi long), Wk 13 taper to
+        race day.</div>
+      <div class="ph-pills">
+        <span class="pill pr">30–40 mi/week</span>
+        <span class="pill pm">Maintenance lifting only</span>
+        <span class="pill pg">Wk 13 = Race</span>
+      </div>
+      <div class="callout"><strong>Maintenance, not progression:</strong> Strength is held with about a third of the
+        volume that built it. Hold your Phase 2 working weights and reduce sets. Adding more lifting now steals
+        recovery from the long run, which is the single biggest driver of marathon fitness.</div>
+      <div class="dgrid">
+        <div class="dc" onclick="sd('p2','mon',event)">
+          <div class="dc-day">Mon</div>
+          <div class="dc-name">Easy Run only</div><span class="b brn">Run</span>
+        </div>
+        <div class="dc" onclick="sd('p2','tue',event)">
+          <div class="dc-day">Tue</div>
+          <div class="dc-name">Full Body @ Fit 24</div><span class="b blg">Off-day lift</span>
+        </div>
+        <div class="dc" onclick="sd('p2','wed',event)">
+          <div class="dc-day">Wed</div>
+          <div class="dc-name">Medium Run only</div><span class="b brn">Run</span>
+        </div>
+        <div class="dc" onclick="sd('p2','thu',event)">
+          <div class="dc-day">Thu</div>
+          <div class="dc-name">Short Upper + Easy run</div><span class="b bpu">Push</span>
+        </div>
+        <div class="dc" onclick="sd('p2','fri',event)">
+          <div class="dc-day">Fri</div>
+          <div class="dc-name">Rest</div><span class="b brs">Rest</span>
+        </div>
+        <div class="dc" onclick="sd('p2','sat',event)">
+          <div class="dc-day">Sat</div>
+          <div class="dc-name">Long Run / Race</div><span class="b brn">Run</span>
+        </div>
+        <div class="dc" onclick="sd('p2','sun',event)">
+          <div class="dc-day">Sun</div>
+          <div class="dc-name">Rest</div><span class="b brs">Rest</span>
+        </div>
+      </div>
+      <div id="det-p2" class="detail hidden"></div>
+    </div>
+
+    <div id="p3" class="hidden">
+      <div class="ph-title">13-Week Marathon Training Plan</div>
+      <div class="ph-sub">A standalone 13-week build-up to race day. Click any week to see the full breakdown of daily runs, paces, and lift compatibility.</div>
+
+      <div class="stat-grid">
+        <div class="stat-card"><p class="stat-label">Athlete</p><p class="stat-value">Kimball, 21</p></div>
+        <div class="stat-card"><p class="stat-label">Peak week</p><p class="stat-value">40 mi (W12)</p></div>
+        <div class="stat-card"><p class="stat-label">Longest run</p><p class="stat-value">20 mi (W12)</p></div>
+        <div class="stat-card"><p class="stat-label">Easy pace</p><p class="stat-value">9:00–9:30</p></div>
+      </div>
+
+      <div class="phase-legend">
+        <span class="legend-label">Phases:</span>
+        <span class="phase-pill" style="background:#E1F5EE;color:#085041;">Base rebuild</span>
+        <span class="phase-pill" style="background:#EEEDFE;color:#3C3489;">Base build</span>
+        <span class="phase-pill" style="background:#FAEEDA;color:#633806;">Cutback</span>
+        <span class="phase-pill" style="background:#E6F1FB;color:#0C447C;">Marathon build</span>
+        <span class="phase-pill" style="background:#FCEBEB;color:#791F1F;">Peak + taper</span>
+      </div>
+
+      <div class="week-grid" id="m-week-grid"></div>
+      <div id="m-week-detail"></div>
+
+      <div class="chart-section">
+        <p class="chart-label">Weekly mileage progression</p>
+        <div class="chart-wrap">
+          <canvas id="milesChart" role="img" aria-label="Bar chart of weekly mileage over 13 weeks, peaking at 40 miles in week 12">Mileage: 15, 17, 20, 22, 25, 28, 22, 30, 35, 38, 30, 40, 35</canvas>
+        </div>
+      </div>
+
+      <div class="rules-section">
+        <p class="rules-label">Key rules</p>
+        <div class="rules-grid">
+          <div class="rule-card">
+            <p class="rule-title">Easy pace is non-negotiable</p>
+            <p class="rule-body">9:00–9:30, fully conversational. Ego running on tired legs is the #1 reason you are staying sore for days.</p>
+          </div>
+          <div class="rule-card">
+            <p class="rule-title">Lift after runs, not before</p>
+            <p class="rule-body">Same day as a run is fine. Never the day before your long run. No lifting on rest days near long runs.</p>
+          </div>
+          <div class="rule-card">
+            <p class="rule-title">Cutback weeks are mandatory</p>
+            <p class="rule-body">Weeks 7 and 11 drop to 80% volume. This is when connective tissue catches up. Skipping them breaks the plan.</p>
+          </div>
+          <div class="rule-card">
+            <p class="rule-title">Shin pain is a stop sign</p>
+            <p class="rule-body">Muscle soreness is fine. Sharp or persistent shin pain in weeks 7–10 means pull back immediately and reassess.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const D = {
+      p0: {
+        mon: {
+          loc: "lh", locLabel: "Home gym + Easy run", title: "Monday — Push + Easy run (Wks 1–3)",
+          cardio: "Easy run 2.5–4 mi at 9:00–9:30 (W1: 2.5 · W2: 3 · W3: 4). Run first, lift after — easy pace leaves arms and chest fully fresh for the lift.",
+          secs: [
+            { l: "Chest", ex: [{ n: "Dumbbell bench press", s: "4 × 10" }, { n: "Incline DB press", s: "3 × 10" }, { n: "DB fly or push-up", s: "3 × 12" }] },
+            { l: "Triceps", ex: [{ n: "Overhead DB extension", s: "3 × 12" }, { n: "DB kickback", s: "3 × 12" }, { n: "Dips (if dip bar)", s: "3 × max" }] },
+            { l: "Core", ex: [{ n: "Plank", s: "3 × 40s" }, { n: "Dead bug", s: "3 × 10/side" }] }
+          ],
+          note: "Push day after an easy run is intentionally low cost — legs are barely taxed by 2–4 miles, and the upper body session is moderate. The big lift of the week is tomorrow on Tuesday; this is the warm-up to that."
+        },
+        tue: {
+          loc: "lh", locLabel: "Home gym — HEAVY (no running)", title: "Tuesday — HEAVY LOWER (off-day focus)",
+          cardio: "No running today. Tuesday is your off day from the marathon plan and the most important lift session of the week. Fresh legs, no aerobic competition, full intent.",
+          secs: [
+            { l: "Quads", ex: [{ n: "Goblet squat — heaviest you have", s: "5 × 8" }, { n: "DB split squat", s: "4 × 10/leg" }, { n: "Walking lunges", s: "3 × 12/leg" }, { n: "Wall sit", s: "2 × 60s" }] },
+            { l: "Hamstrings & glutes", ex: [{ n: "Romanian deadlift", s: "5 × 8" }, { n: "Hip thrust on bench", s: "4 × 12" }, { n: "Glute bridge", s: "3 × 15" }] },
+            { l: "Calves & core", ex: [{ n: "Standing calf raise", s: "5 × 20" }, { n: "Hanging knee raise", s: "3 × 12" }, { n: "Side plank", s: "3 × 30s/side" }] }
+          ],
+          note: "Tuesday is the architectural keystone of the entire program. Soreness will linger into Wednesday's medium run — that's expected and fine. By Thursday it's gone. By Saturday you're fully recovered for the long run. Going hard here is what separates running with no leg strength from running with real engine."
+        },
+        wed: {
+          loc: "lh", locLabel: "Home gym + Medium run", title: "Wednesday — Pull + Medium run (Wks 1–3)",
+          cardio: "Medium run 3.5–4.5 mi at 8:30–9:00 (W1: 3.5 · W2: 4 · W3: 4.5). Slightly faster than easy. Run first, lift after.",
+          secs: [
+            { l: "Back", ex: [{ n: "Pull-ups (negatives if max < 5)", s: "4 × max" }, { n: "DB bent-over row", s: "4 × 10" }, { n: "Single-arm DB row", s: "3 × 10/side" }, { n: "DB pullover", s: "3 × 12" }] },
+            { l: "Biceps", ex: [{ n: "DB curl", s: "3 × 12" }, { n: "Hammer curl", s: "3 × 12" }, { n: "Incline DB curl", s: "3 × 10" }] },
+            { l: "Rear delts", ex: [{ n: "Band face pulls", s: "3 × 20" }, { n: "Rear delt fly", s: "3 × 15" }] }
+          ],
+          note: "Wednesday's run is the highest-intensity aerobic session of the week. Don't drift faster than 8:30 — the goal is moderate effort, not racing. Pull-ups are the most valuable home-gym back movement; if you can't hit 5, do 5-second negatives until you can."
+        },
+        thu: {
+          loc: "lh", locLabel: "Home gym + Easy run", title: "Thursday — Shoulders + Arms + Easy run (Wks 1–3)",
+          cardio: "Easy run 2.5–4 mi at 9:00–9:30. Tuesday's leg session may still feel slightly tight in the first mile — that's normal. Easy pace flushes it out.",
+          secs: [
+            { l: "Shoulders", ex: [{ n: "DB overhead press", s: "4 × 10" }, { n: "Lateral raises (1s hold at top)", s: "5 × 15" }, { n: "Arnold press", s: "3 × 10" }, { n: "Front raise", s: "3 × 12" }] },
+            { l: "Arms", ex: [{ n: "DB curl", s: "3 × 12" }, { n: "Overhead extension", s: "3 × 12" }, { n: "Hammer curl", s: "3 × 12" }] },
+            { l: "Core", ex: [{ n: "Plank", s: "3 × 45s" }, { n: "Dead bug", s: "3 × 10/side" }] }
+          ],
+          note: "Two days out from the long run, this slot is perfect for shoulders and arms — they don't tax leg recovery for Saturday. Lateral raises drive shoulder width more than any other movement; the 1-second hold at the top is what makes them work."
+        },
+        fri: {
+          loc: "lr", locLabel: "Rest — long run prep", title: "Friday — REST",
+          note: "No lifting, no running. Marathon plan rule: never lift the day before a long run. Hydrate, eat carbs, sleep. Saturday's run is the most important session of the week — Friday exists to set it up properly."
+        },
+        sat: {
+          loc: "lr", locLabel: "Long run day", title: "Saturday — LONG RUN (W1: 5 · W2: 6 · W3: 7 mi)",
+          cardio: "Long run at 9:15–9:45, slower than easy pace. Conversational throughout — if you can't hold a sentence, slow down. Eat a real meal 90 minutes before; protein within 45 minutes of finishing.",
+          note: "The long run builds 80% of marathon-specific fitness. Pace discipline is everything — running it 30 seconds per mile too fast turns a build session into recovery debt. Tonight: foam roll, hydrate, eat, sleep."
+        },
+        sun: { loc: "lr", locLabel: "Rest", title: "Sunday — Rest", note: "Full recovery. Optional 20-minute walk if you feel restless, otherwise nothing structured. Six structured days a week demands a true day off." }
+      },
+      p1: {
+        mon: {
+          loc: "lh", locLabel: "Home gym + Easy run", title: "Monday — Bench + Easy run (Wks 4–7)",
+          cardio: "Easy run 4–5 mi at 9:00–9:30. Run first, lift after. Bench is your Monday focus now; legs are barely touched.",
+          secs: [
+            { l: "Chest — bench focus", ex: [{ n: "DB bench press (heaviest available) — or BB if you can swing Fit 24", s: "5 × 5 — add 5 lbs each week" }, { n: "Incline DB press", s: "4 × 8" }, { n: "DB fly", s: "3 × 12" }, { n: "Push-ups (burnout)", s: "1 × max" }] },
+            { l: "Triceps", ex: [{ n: "Overhead DB extension", s: "3 × 12" }, { n: "Dips", s: "3 × max" }, { n: "DB kickback", s: "3 × 12" }] },
+            { l: "Core", ex: [{ n: "Plank", s: "3 × 45s" }, { n: "Hollow body hold", s: "3 × 25s" }] }
+          ],
+          note: "Phase 2 introduces progressive overload on the bench. Add 5 lbs every week. If you miss reps, repeat that weight next week. Track every session. Bench moves to Monday because Tuesday is reserved for squat + deadlift — putting bench there too would compress recovery."
+        },
+        tue: {
+          loc: "lf", locLabel: "Fit 24 — SQUAT + DEADLIFT", title: "Tuesday — SQUAT + DEADLIFT (off-day barbell focus)",
+          cardio: "No running today. Drive to Fit 24. This is the structural keystone of Phase 2 — the only day with completely fresh legs and full barbell access.",
+          secs: [
+            { l: "Squat", ex: [{ n: "Barbell back squat", s: "5 × 5 — add 5 lbs/week" }, { n: "Leg press", s: "4 × 10" }, { n: "Leg extension", s: "3 × 15" }] },
+            { l: "Deadlift", ex: [{ n: "Barbell deadlift", s: "4 × 5 — add 5 lbs/week" }, { n: "Romanian deadlift", s: "4 × 8" }, { n: "Leg curl", s: "4 × 12" }] },
+            { l: "Calves & core", ex: [{ n: "Standing calf raise", s: "5 × 20" }, { n: "Hanging leg raise", s: "3 × 12" }, { n: "Pallof press", s: "3 × 10/side" }] }
+          ],
+          note: "Squatting and deadlifting in the same session is brutal but maximally efficient — and only possible because Tuesday is off from running. Try this same workout the day after a 5-mile run and you'll lose 30 lbs on the bar. Tuesday exists for exactly this. Form first on the deadlift: bar over mid-foot, hinge at the hips, chest up, bar in contact with your legs the whole pull."
+        },
+        wed: {
+          loc: "lh", locLabel: "Home gym + Medium run", title: "Wednesday — Pull + Medium run (Wks 4–7)",
+          cardio: "Medium run 5.5–7 mi at 8:15–8:45 (W4: 5.5 · W5: 6 · W6: 7 · W7: 5 cutback). Run first, lift after.",
+          secs: [
+            { l: "Back", ex: [{ n: "Pull-ups (weighted if possible)", s: "5 × max" }, { n: "DB row", s: "4 × 10/side" }, { n: "DB pullover", s: "3 × 12" }, { n: "Band face pulls", s: "3 × 20" }] },
+            { l: "Biceps", ex: [{ n: "DB or EZ bar curl", s: "4 × 10" }, { n: "Hammer curl", s: "3 × 12" }, { n: "Incline DB curl", s: "3 × 10" }, { n: "21s", s: "2 sets" }] },
+            { l: "Rear delts", ex: [{ n: "Rear delt fly", s: "3 × 15" }] }
+          ],
+          note: "Wednesday is your highest aerobic-volume run day. Pulling weights after 5–7 miles teaches your back to work under fatigue — exactly the postural endurance the marathon demands. Tuesday's squat soreness is mostly gone by now; if it's not, drop a set on rows."
+        },
+        thu: {
+          loc: "lh", locLabel: "Home gym + Easy run", title: "Thursday — Shoulders + Arms + Easy run (Wks 4–7)",
+          cardio: "Easy run 4–5 mi at 9:00–9:30. Tuesday's heavy lower may still be in your legs — let easy pace flush it out.",
+          secs: [
+            { l: "Shoulders — width focus", ex: [{ n: "DB overhead press", s: "4 × 10" }, { n: "Lateral raises (1s hold)", s: "5 × 15" }, { n: "Arnold press", s: "3 × 10" }, { n: "Rear delt fly", s: "3 × 15" }] },
+            { l: "Arms — high volume", ex: [{ n: "DB curl", s: "4 × 10" }, { n: "Overhead extension", s: "3 × 12" }, { n: "Hammer curl", s: "3 × 12" }, { n: "Concentration curl", s: "3 × 10/side" }] },
+            { l: "Core", ex: [{ n: "Hanging knee raise", s: "3 × 12" }, { n: "Side plank", s: "3 × 30s/side" }] }
+          ],
+          note: "Two days out from the long run. Shoulders and arms are perfect here — no leg involvement, no recovery cost for Saturday, and they catch volume the running plan otherwise leaves on the table. Lateral raises stay at 5 sets — they're the single best driver of visible upper body width."
+        },
+        fri: {
+          loc: "lr", locLabel: "Rest — long run prep", title: "Friday — REST",
+          note: "Long run prep. No lifting, no running. Phase 2 mileage is up — protect Saturday's session by doing nothing today. Carbs at dinner, water all day, in bed by 10."
+        },
+        sat: {
+          loc: "lr", locLabel: "Long run day", title: "Saturday — LONG RUN (W4: 8 · W5: 9.5 · W6: 11 · W7: 9 cutback)",
+          cardio: "Long run at 9:15–9:45 conversational. Past 75 minutes, fuel: 30g carbs every 45 min plus water. Wk 6 (11 mi) is the first run where fueling discipline really matters.",
+          note: "Wk 7 is the cutback — drop to 9 mi long run and 22 mi total. This is when connective tissue catches up with muscle adaptation. Skipping the cutback is the single most common cause of shin splints in marathon training."
+        },
+        sun: { loc: "lr", locLabel: "Rest", title: "Sunday — Rest", note: "Full recovery. Barbell-plus-mileage is the highest cumulative stress so far. Eight-plus hours of sleep tonight is not optional." }
+      },
+      p2: {
+        mon: {
+          loc: "lr", locLabel: "Easy run only — no lift", title: "Monday — Easy run only (Wks 8–13)",
+          cardio: "Easy run 4–6 mi at 9:00–9:30 (W8: 5 · W9–10: 6 · W11: 5 cutback · W12: 6 · W13 taper: 4). No lifting today. Phase 3 cuts lifting volume to protect mileage recovery.",
+          note: "Monday becomes a pure aerobic day. Mileage hits 30–40/week — every minute spent recovering from a lift session is a minute stolen from running adaptation. The plan is built on that trade. Resist the urge to add a quick session; the cumulative fatigue catches up by Saturday."
+        },
+        tue: {
+          loc: "lf", locLabel: "Fit 24 — full body maintenance", title: "Tuesday — Full Body Maintenance (off-day lift)",
+          cardio: "No running today. Drive to Fit 24. This is now your only heavy lift session of the week — the off-day barbell anchor still holds.",
+          secs: [
+            { l: "Compound lifts — hold weights, don't progress", ex: [{ n: "Barbell back squat", s: "3 × 5 (Phase 2 working weight)" }, { n: "Bench press", s: "3 × 5 (Phase 2 working weight)" }, { n: "Barbell deadlift", s: "2 × 5 (drop in W11–13)" }, { n: "Overhead press", s: "3 × 6" }] },
+            { l: "Posterior & accessory", ex: [{ n: "Pull-ups", s: "3 × max" }, { n: "Barbell or cable row", s: "3 × 8" }, { n: "Hip thrust", s: "3 × 10" }, { n: "Lateral raises", s: "3 × 15" }] },
+            { l: "Arms (short)", ex: [{ n: "BB or cable curl", s: "3 × 10" }, { n: "Tricep pushdown", s: "3 × 12" }] }
+          ],
+          note: "Maintenance, not progression. Hold your Phase 2 working weights and reduce to 3 sets across the board. Strength preserves on roughly a third of the volume that built it — that's all we have room for. In Wk 12 (peak) drop one set per movement; in Wk 13 (taper) skip this session entirely."
+        },
+        wed: {
+          loc: "lr", locLabel: "Medium run only — no lift", title: "Wednesday — Medium run only (Wks 8–13)",
+          cardio: "Medium run 7–8 mi at 8:15–8:45 (W8: 7 · W9–10: 8 · W11: 7 cutback · W12: 8 · W13 taper: 3 at 9:30–10:00). Optional last 2 mi at goal marathon pace in Wks 9–10 only.",
+          note: "No lifting after this run. Tuesday's full-body session is too recent to compound — adding a lift today buys nothing and steals from Saturday. Pure aerobic work."
+        },
+        thu: {
+          loc: "lh", locLabel: "Home gym + Easy run", title: "Thursday — Short Upper + Easy run (Wks 8–11 only)",
+          cardio: "Easy run 5–6 mi at 9:00–9:30 (W8: 5 · W9–10: 6 · W11: 4 cutback · W12: 6 · W13 taper: 2 at 10:00+). Run first; lift is short — under 25 minutes total.",
+          secs: [
+            { l: "Short upper — under 25 min", ex: [{ n: "Pull-ups", s: "3 × max" }, { n: "DB bench", s: "3 × 8" }, { n: "Lateral raises", s: "3 × 15" }, { n: "BB or DB curl", s: "3 × 10" }, { n: "Tricep pushdown or kickback", s: "3 × 12" }] }
+          ],
+          note: "30-minute upper session, no leg work, no heavy compounds. Just enough to maintain upper-body mass during peak mileage. SKIP this entirely in Wk 12 (peak week) and Wk 13 (race week). If Tuesday felt unusually heavy that week, skip it then too — running comes first."
+        },
+        fri: {
+          loc: "lr", locLabel: "Rest — long run prep", title: "Friday — REST",
+          note: "Phase 3 long runs hit 13–20 miles. Friday rest is the most important recovery day in the entire program now. Do nothing structured. Wk 13: this is your race-eve — extra carbs, lay out gear, in bed early."
+        },
+        sat: {
+          loc: "lr", locLabel: "Long run / race day", title: "Saturday — LONG RUN (W8: 13 · W9: 15 · W10: 18 · W11: 14 · W12: 20 peak · W13: 26.2 RACE)",
+          cardio: "Wks 8–12: long run at 9:15–9:45. Wk 13: marathon at goal pace. Practice race-day fueling on every long run from Wk 9 onward — 30g carbs every 30–45 min, water every aid station.",
+          note: "Wk 12 is your peak (20-mile long run, 40 mi total). Wk 13 taper drops mileage 50% — race-day freshness depends on it. Trust the taper. Resist the urge to add a final long run. The work is already in the legs."
+        },
+        sun: { loc: "lr", locLabel: "Rest", title: "Sunday — Rest", note: "Wk 13 Sunday is post-marathon. Walk, eat, sleep. Don't run for 5–7 days after the race regardless of how good you feel — micro-tears in muscle take that long to heal even when soreness is gone." }
+      }
+    };
+
+    let cp = 0;
+    function setP(i) {
+      document.querySelectorAll('.pt').forEach((b, j) => b.classList.toggle('on', j === i));
+      ['p0', 'p1', 'p2', 'p3'].forEach((id, j) => document.getElementById(id).classList.toggle('hidden', j !== i));
+      cp = i;
+      if (i === 3 && !window.__marathonInit) { window.__marathonInit = true; initMarathon(); }
+    }
+    function sd(phase, day, e) {
+      const data = D[phase][day];
+      const det = document.getElementById('det-' + phase);
+      document.querySelectorAll('#' + phase + ' .dc').forEach(c => c.classList.remove('on'));
+      e.currentTarget.classList.add('on');
+      if (!data) { det.classList.add('hidden'); return; }
+      let h = '<div class="det-title">' + data.title + '</div>';
+      h += '<span class="loc-tag ' + data.loc + '">' + data.locLabel + '</span>';
+      if (data.cardio) h += '<div class="cardio-box"><strong>Cardio</strong><br><span>' + data.cardio + '</span></div>';
+      if (data.secs) {
+        data.secs.forEach(s => {
+          h += '<div class="sec-lbl">' + s.l + '</div>';
+          s.ex.forEach(ex => { h += '<div class="ex-row"><span class="ex-n">' + ex.n + '</span><span class="ex-s">' + ex.s + '</span></div>'; });
+        });
+      }
+      if (data.note) h += '<div class="note-box">' + data.note + '</div>';
+      det.innerHTML = h;
+      det.classList.remove('hidden');
+    }
+
+    // ===== Marathon Plan (Tab 4) =====
+    const marathonPhaseData = {
+      rebuild: { label: 'Base rebuild', bg: '#E1F5EE', text: '#085041', border: '#1D9E75', chart: '#5DCAA5' },
+      build:   { label: 'Base build',   bg: '#EEEDFE', text: '#3C3489', border: '#7F77DD', chart: '#AFA9EC' },
+      cutback: { label: 'Cutback',      bg: '#FAEEDA', text: '#633806', border: '#EF9F27', chart: '#FAC775' },
+      marathon:{ label: 'Marathon build', bg: '#E6F1FB', text: '#0C447C', border: '#378ADD', chart: '#85B7EB' },
+      peak:    { label: 'Peak + taper', bg: '#FCEBEB', text: '#791F1F', border: '#E24B4A', chart: '#F09595' }
+    };
+    const marathonTypeColors = {
+      Easy:   { bg: '#E1F5EE', text: '#085041' },
+      Medium: { bg: '#EEEDFE', text: '#3C3489' },
+      Long:   { bg: '#E6F1FB', text: '#0C447C' },
+      Race:   { bg: '#FCEBEB', text: '#791F1F' },
+      Rest:   { bg: '#ebebea', text: '#b4b2a9' }
+    };
+    const marathonWeeks = [
+      { n:1, phase:'rebuild', miles:15, longRun:5, days:[
+        {d:'Mon',type:'Easy',mi:2.5,pace:'9:00–9:30',lift:true},{d:'Tue',type:'Rest',mi:0,pace:'',lift:false},
+        {d:'Wed',type:'Medium',mi:3.5,pace:'8:30–9:00',lift:true},{d:'Thu',type:'Easy',mi:2.5,pace:'9:00–9:30',lift:true},
+        {d:'Fri',type:'Rest',mi:0,pace:'',lift:false},{d:'Sat',type:'Long',mi:5,pace:'9:15–9:45',lift:false},{d:'Sun',type:'Rest',mi:0,pace:'',lift:false}
+      ]},
+      { n:2, phase:'rebuild', miles:17, longRun:6, days:[
+        {d:'Mon',type:'Easy',mi:3,pace:'9:00–9:30',lift:true},{d:'Tue',type:'Rest',mi:0,pace:'',lift:false},
+        {d:'Wed',type:'Medium',mi:4,pace:'8:30–9:00',lift:true},{d:'Thu',type:'Easy',mi:3,pace:'9:00–9:30',lift:true},
+        {d:'Fri',type:'Rest',mi:0,pace:'',lift:false},{d:'Sat',type:'Long',mi:6,pace:'9:15–9:45',lift:false},{d:'Sun',type:'Rest',mi:0,pace:'',lift:false}
+      ]},
+      { n:3, phase:'rebuild', miles:20, longRun:7, days:[
+        {d:'Mon',type:'Easy',mi:4,pace:'9:00–9:30',lift:true},{d:'Tue',type:'Rest',mi:0,pace:'',lift:false},
+        {d:'Wed',type:'Medium',mi:4.5,pace:'8:30–9:00',lift:true},{d:'Thu',type:'Easy',mi:4,pace:'9:00–9:30',lift:true},
+        {d:'Fri',type:'Rest',mi:0,pace:'',lift:false},{d:'Sat',type:'Long',mi:7,pace:'9:15–9:45',lift:false},{d:'Sun',type:'Rest',mi:0,pace:'',lift:false}
+      ]},
+      { n:4, phase:'build', miles:22, longRun:8, days:[
+        {d:'Mon',type:'Easy',mi:4,pace:'9:00–9:30',lift:true},{d:'Tue',type:'Rest',mi:0,pace:'',lift:false},
+        {d:'Wed',type:'Medium',mi:5.5,pace:'8:15–8:45',lift:true},{d:'Thu',type:'Easy',mi:4,pace:'9:00–9:30',lift:true},
+        {d:'Fri',type:'Rest',mi:0,pace:'',lift:false},{d:'Sat',type:'Long',mi:8,pace:'9:15–9:45',lift:false},{d:'Sun',type:'Rest',mi:0,pace:'',lift:false}
+      ]},
+      { n:5, phase:'build', miles:25, longRun:9.5, days:[
+        {d:'Mon',type:'Easy',mi:4.5,pace:'9:00–9:30',lift:true},{d:'Tue',type:'Rest',mi:0,pace:'',lift:false},
+        {d:'Wed',type:'Medium',mi:6,pace:'8:15–8:45',lift:true},{d:'Thu',type:'Easy',mi:4.5,pace:'9:00–9:30',lift:true},
+        {d:'Fri',type:'Rest',mi:0,pace:'',lift:false},{d:'Sat',type:'Long',mi:9.5,pace:'9:15–9:45',lift:false},{d:'Sun',type:'Rest',mi:0,pace:'',lift:false}
+      ]},
+      { n:6, phase:'build', miles:28, longRun:11, days:[
+        {d:'Mon',type:'Easy',mi:5,pace:'9:00–9:30',lift:true},{d:'Tue',type:'Rest',mi:0,pace:'',lift:false},
+        {d:'Wed',type:'Medium',mi:7,pace:'8:15–8:45',lift:true},{d:'Thu',type:'Easy',mi:5,pace:'9:00–9:30',lift:true},
+        {d:'Fri',type:'Rest',mi:0,pace:'',lift:false},{d:'Sat',type:'Long',mi:11,pace:'9:15–9:45',lift:false},{d:'Sun',type:'Rest',mi:0,pace:'',lift:false}
+      ]},
+      { n:7, phase:'cutback', miles:22, longRun:9, days:[
+        {d:'Mon',type:'Easy',mi:4,pace:'9:00–9:30',lift:true},{d:'Tue',type:'Rest',mi:0,pace:'',lift:false},
+        {d:'Wed',type:'Medium',mi:5,pace:'8:30–9:00',lift:true},{d:'Thu',type:'Easy',mi:3,pace:'9:00–9:30',lift:false},
+        {d:'Fri',type:'Rest',mi:0,pace:'',lift:false},{d:'Sat',type:'Long',mi:9,pace:'9:15–9:45',lift:false},{d:'Sun',type:'Rest',mi:0,pace:'',lift:false}
+      ]},
+      { n:8, phase:'marathon', miles:30, longRun:13, days:[
+        {d:'Mon',type:'Easy',mi:5,pace:'9:00–9:30',lift:true},{d:'Tue',type:'Rest',mi:0,pace:'',lift:false},
+        {d:'Wed',type:'Medium',mi:7,pace:'8:15–8:45',lift:true},{d:'Thu',type:'Easy',mi:5,pace:'9:00–9:30',lift:true},
+        {d:'Fri',type:'Rest',mi:0,pace:'',lift:false},{d:'Sat',type:'Long',mi:13,pace:'9:15–9:45',lift:false},{d:'Sun',type:'Rest',mi:0,pace:'',lift:false}
+      ]},
+      { n:9, phase:'marathon', miles:35, longRun:15, days:[
+        {d:'Mon',type:'Easy',mi:6,pace:'9:00–9:30',lift:true},{d:'Tue',type:'Rest',mi:0,pace:'',lift:false},
+        {d:'Wed',type:'Medium',mi:8,pace:'8:15–8:45',lift:true},{d:'Thu',type:'Easy',mi:6,pace:'9:00–9:30',lift:true},
+        {d:'Fri',type:'Rest',mi:0,pace:'',lift:false},{d:'Sat',type:'Long',mi:15,pace:'9:15–9:45',lift:false},{d:'Sun',type:'Rest',mi:0,pace:'',lift:false}
+      ]},
+      { n:10, phase:'marathon', miles:38, longRun:18, days:[
+        {d:'Mon',type:'Easy',mi:6,pace:'9:00–9:30',lift:true},{d:'Tue',type:'Rest',mi:0,pace:'',lift:false},
+        {d:'Wed',type:'Medium',mi:8,pace:'8:15–8:45',lift:true},{d:'Thu',type:'Easy',mi:6,pace:'9:00–9:30',lift:true},
+        {d:'Fri',type:'Rest',mi:0,pace:'',lift:false},{d:'Sat',type:'Long',mi:18,pace:'9:15–9:45',lift:false},{d:'Sun',type:'Rest',mi:0,pace:'',lift:false}
+      ]},
+      { n:11, phase:'cutback', miles:30, longRun:14, days:[
+        {d:'Mon',type:'Easy',mi:5,pace:'9:00–9:30',lift:true},{d:'Tue',type:'Rest',mi:0,pace:'',lift:false},
+        {d:'Wed',type:'Medium',mi:7,pace:'8:30–9:00',lift:true},{d:'Thu',type:'Easy',mi:4,pace:'9:00–9:30',lift:false},
+        {d:'Fri',type:'Rest',mi:0,pace:'',lift:false},{d:'Sat',type:'Long',mi:14,pace:'9:15–9:45',lift:false},{d:'Sun',type:'Rest',mi:0,pace:'',lift:false}
+      ]},
+      { n:12, phase:'peak', miles:40, longRun:20, days:[
+        {d:'Mon',type:'Easy',mi:6,pace:'9:00–9:30',lift:false},{d:'Tue',type:'Rest',mi:0,pace:'',lift:false},
+        {d:'Wed',type:'Medium',mi:8,pace:'8:15–8:45',lift:false},{d:'Thu',type:'Easy',mi:6,pace:'9:00–9:30',lift:false},
+        {d:'Fri',type:'Rest',mi:0,pace:'',lift:false},{d:'Sat',type:'Long',mi:20,pace:'9:15–9:45',lift:false},{d:'Sun',type:'Rest',mi:0,pace:'',lift:false}
+      ]},
+      { n:13, phase:'peak', miles:35, longRun:26.2, days:[
+        {d:'Mon',type:'Easy',mi:4,pace:'9:00–9:30',lift:false},{d:'Tue',type:'Rest',mi:0,pace:'',lift:false},
+        {d:'Wed',type:'Easy',mi:3,pace:'9:30–10:00',lift:false},{d:'Thu',type:'Easy',mi:2,pace:'10:00+',lift:false},
+        {d:'Fri',type:'Rest',mi:0,pace:'',lift:false},{d:'Sat',type:'Race',mi:26.2,pace:'Goal pace',lift:false},{d:'Sun',type:'Rest',mi:0,pace:'',lift:false}
+      ]}
+    ];
+
+    let mSelected = 0;
+
+    function renderMarathonGrid() {
+      const grid = document.getElementById('m-week-grid');
+      grid.innerHTML = marathonWeeks.map((w, i) => {
+        const p = marathonPhaseData[w.phase];
+        const sel = i === mSelected;
+        return `<div class="week-btn ${sel ? 'selected' : ''}" data-idx="${i}"
+          style="border-color:${sel ? p.border : '#d3d1c7'};background:${sel ? p.bg : '#fff'};">
+          <p class="week-num" style="color:${sel ? p.text : '#888780'}">W${w.n}</p>
+          <p class="week-mi" style="color:${sel ? p.text : '#1a1a18'}">${w.miles}</p>
+          <p class="week-unit" style="color:${sel ? p.text : '#b4b2a9'}">mi</p>
+        </div>`;
+      }).join('');
+      grid.querySelectorAll('.week-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          mSelected = parseInt(btn.dataset.idx);
+          renderMarathonGrid();
+          renderMarathonDetail();
+        });
+      });
+    }
+
+    function renderMarathonDetail() {
+      const w = marathonWeeks[mSelected];
+      const p = marathonPhaseData[w.phase];
+      const restDays = w.days.filter(d => d.type === 'Rest').length;
+      document.getElementById('m-week-detail').innerHTML = `
+        <div class="detail-wrap">
+          <div class="detail-header" style="background:${p.bg};">
+            <div>
+              <span class="detail-title" style="color:${p.text};">Week ${w.n} — ${p.label}</span>
+              <span class="detail-sub" style="color:${p.text};">${w.miles} total miles · ${restDays} rest days</span>
+            </div>
+            <span class="detail-long" style="color:${p.text};">Long run: ${w.longRun} mi</span>
+          </div>
+          <div class="days-grid">
+            ${w.days.map(d => {
+              const tc = marathonTypeColors[d.type];
+              const isRest = d.type === 'Rest';
+              return `<div class="day-cell" style="background:${isRest ? '#f5f5f3' : '#fff'};">
+                <p class="day-name">${d.d}</p>
+                <span class="day-type-pill" style="background:${tc.bg};color:${tc.text};">${d.type}</span>
+                <p class="day-miles" style="color:${isRest ? '#b4b2a9' : '#1a1a18'};">${isRest ? '' : d.mi + ' mi'}</p>
+                <p class="day-pace">${d.pace}</p>
+                ${d.lift ? '<p class="day-lift">lift ok</p>' : ''}
+              </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
+
+    function initMarathon() {
+      renderMarathonGrid();
+      renderMarathonDetail();
+      const drawChart = () => {
+        if (typeof Chart === 'undefined') { setTimeout(drawChart, 100); return; }
+        new Chart(document.getElementById('milesChart'), {
+          type: 'bar',
+          data: {
+            labels: marathonWeeks.map(w => `W${w.n}`),
+            datasets: [{
+              label: 'Miles',
+              data: marathonWeeks.map(w => w.miles),
+              backgroundColor: marathonWeeks.map(w => marathonPhaseData[w.phase].chart),
+              borderRadius: 3,
+              borderSkipped: false
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: ctx => `${ctx.parsed.y} mi — ${marathonPhaseData[marathonWeeks[ctx.dataIndex].phase].label}`
+                }
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+              y: { grid: { color: 'rgba(0,0,0,0.06)' }, ticks: { font: { size: 11 }, callback: v => v + ' mi' }, beginAtZero: true }
+            }
+          }
+        });
+      };
+      drawChart();
+    }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+</body>
+
+</html>
